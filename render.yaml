@@ -1,0 +1,29 @@
+services:
+  - type: web
+    name: flyjet-md-x
+    runtime: docker
+    plan: starter
+    region: oregon
+    branch: main
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /status
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: OWNER_NUMBER
+        value: 263775814192
+      - key: BOT_NAME
+        value: FLYJET MD X
+      - key: PREFIX
+        value: .
+      - key: PORT
+        value: 3000
+      - key: APP_URL
+        sync: false
+      - key: TIMEZONE
+        value: Africa/Nairobi
+    disk:
+      name: flyjet-sessions
+      mountPath: /data
+      sizeGB: 1
